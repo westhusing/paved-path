@@ -106,7 +106,7 @@
       customType: "regex",
       managerFilePatterns: ["\\.github/workflows/release\\.yml", "\\.gitlab/ci/release\\.yml"],
       matchStrings: [
-        "syft_(?<currentValue>[0-9][0-9.]*)_linux_amd64\\.tar\\.gz",
+        "syft_(?<currentValue>[0-9][0-9.]*)_linux_[$a-z0-9]+\\.tar\\.gz",
         "syft_(?<currentValue>[0-9][0-9.]*)_checksums\\.txt",
         "anchore/syft/releases/download/v(?<currentValue>[0-9][0-9.]*)/",
       ],
