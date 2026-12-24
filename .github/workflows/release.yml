@@ -88,7 +88,8 @@ jobs:
             echo "SHA image already in registry; skipping rebuild"
             exit 0
           fi
-          docker build --build-arg SERVICE=${{ matrix.service }} -t "$img" .
+          # --platform as in the GitLab template, whose runner may be arm64.
+          docker build --platform linux/amd64 --build-arg SERVICE=${{ matrix.service }} -t "$img" .
           docker push "$img"
 
   scan:

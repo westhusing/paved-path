@@ -10,7 +10,10 @@
 # The image-scan gate fails on stdlib CVEs that a toolchain embeds in static
 # binaries; when one lands, the fix is to bump this pin (and go.mod), not to
 # ignore it. Keep the toolchain current so that gate stays green.
-FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
+# --platform=$BUILDPLATFORM: compile on the builder's own CPU and let Go
+# cross-compile for the target. Emulating the compiler is slow, and on an
+# arm64 runner amd64 Go programs crash under emulation.
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 ARG SERVICE
 WORKDIR /src
 
@@ -25,7 +28,9 @@ RUN [ "$(go env GOVERSION)" = "go$(awk '$1=="go"{print $2}' go.mod)" ]
 RUN go mod download
 
 COPY . .
-RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/app ./services/${SERVICE}
+# Set by BuildKit from `docker build --platform` (default: the builder's own).
+ARG TARGETOS TARGETARCH
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags "-s -w" -o /out/app ./services/${SERVICE}
 
 # Pinned by digest, not tag: a tag can be re-pushed upstream and silently
 # change your build inputs. The digest is the actual pin.

@@ -18,7 +18,7 @@ release_one() {
   local img="$REGISTRY/$svc:$VERSION"
 
   echo "==> [$svc] building image"
-  docker build --build-arg SERVICE="$svc" -t "$img" .
+  docker build --platform linux/amd64 --build-arg SERVICE="$svc" -t "$img" .
 
   if command -v syft >/dev/null; then
     echo "==> [$svc] SBOM"

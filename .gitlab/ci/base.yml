@@ -142,7 +142,9 @@ pp:image:
         echo "SHA image already in registry; skipping rebuild"
         exit 0
       fi
-    - docker build --build-arg SERVICE=$SERVICE -t $CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHA .
+    # --platform: we ship amd64, whatever CPU the runner has. The Dockerfile
+    # cross-compiles, so an arm64 runner needs no emulation for it.
+    - docker build --platform linux/amd64 --build-arg SERVICE=$SERVICE -t $CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHA .
     # Push the immutable SHA image. Release promotion (release.yml) retags
     # THIS exact artifact; it never rebuilds.
     - docker push $CI_REGISTRY_IMAGE/$SERVICE:$CI_COMMIT_SHA

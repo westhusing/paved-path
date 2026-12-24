@@ -121,7 +121,7 @@ jobs:
       # Plain `docker build` (default builder): the image lands in the local
       # daemon, which is what trivy needs to find it. A buildx container-
       # driver builder would leave it in the build cache instead.
-      - run: docker build --build-arg SERVICE=${{ matrix.service }} -t "paved-path/${{ matrix.service }}:${GITHUB_SHA}" .
+      - run: docker build --platform linux/amd64 --build-arg SERVICE=${{ matrix.service }} -t "paved-path/${{ matrix.service }}:${GITHUB_SHA}" .
       # Same trivy image and command as the GitLab template (pp:image-scan).
       # The trivy image's entrypoint IS the tool; clear it so we can run a
       # shell (same as the GitLab job). The ref is expanded on the runner
