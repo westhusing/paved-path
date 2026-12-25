@@ -156,16 +156,23 @@
       datasourceTemplate: "github-releases",
     },
 
-    // govulncheck — `go install ...@vX.Y.Z` in the GitHub scan job, and the
-    // GOVULNCHECK_VERSION variable on GitLab (the install line there uses the
-    // variable, so only the variable's value is matched). Same depName on both,
-    // so a bump lands as one PR touching both platforms (lockstep).
+    // govulncheck — `go install ...@vX.Y.Z` in the GitHub scan jobs (ci.yml and
+    // release.yml) and the devcontainer, and the GOVULNCHECK_VERSION variable on
+    // GitLab (`: v`) and in the Makefile (`?= v`); the install lines there use
+    // the variable, so only its value is matched. Same depName on all of them,
+    // so a bump lands as one PR and local, CI and release scans stay the same.
     {
       customType: "regex",
-      managerFilePatterns: ["\\.github/workflows/ci\\.yml", "\\.gitlab/ci/base\\.yml"],
+      managerFilePatterns: [
+        "\\.github/workflows/ci\\.yml",
+        "\\.github/workflows/release\\.yml",
+        "\\.gitlab/ci/base\\.yml",
+        "\\.devcontainer/devcontainer\\.json",
+        "Makefile",
+      ],
       matchStrings: [
         "govulncheck@v(?<currentValue>[0-9][0-9.]*)",
-        "GOVULNCHECK_VERSION: v(?<currentValue>[0-9][0-9.]*)",
+        "GOVULNCHECK_VERSION(?:: | \\?= )v(?<currentValue>[0-9][0-9.]*)",
       ],
       depNameTemplate: "golang/vuln",
       // github-tags, not github-releases: golang/vuln stopped creating GitHub
