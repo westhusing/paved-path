@@ -20,8 +20,8 @@ help: ## list targets
 
 # govulncheck is pinned, not @latest: an unpinned tool version in a
 # "reproducible" repo is the same class of bug as an unpinned base image.
-# v1.9.0 requires Go >= 1.26, which is why go.mod declares 1.27.
-GOVULNCHECK_VERSION ?= v1.9.0
+# It needs Go >= 1.26; go.mod declares 1.27.
+GOVULNCHECK_VERSION ?= v1.11.0
 
 bootstrap: ## install dev tools (Go via brew; govulncheck optional)
 	@command -v go >/dev/null || { echo "install Go: brew install go"; exit 1; }
