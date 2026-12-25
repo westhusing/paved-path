@@ -30,7 +30,7 @@ variables:
   # govulncheck is pinned, not @latest: an unpinned tool version in a
   # "reproducible" repo is the same class of bug as an unpinned base image.
   # v1.9.0 requires Go >= 1.26, which the image above satisfies.
-  GOVULNCHECK_VERSION: v1.9.0
+  GOVULNCHECK_VERSION: v1.11.0
 
 pp:lint:
   stage: lint

@@ -147,5 +147,5 @@ jobs:
         with: { go-version-file: go.mod, cache: false }
       # Pinned, not @latest (see Makefile). v1.9.0 requires Go >= 1.26;
       # go.mod declares 1.27, so setup-go above already satisfies it.
-      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
       - run: govulncheck ./...
