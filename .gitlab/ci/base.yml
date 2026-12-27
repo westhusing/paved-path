@@ -31,6 +31,9 @@ variables:
   # "reproducible" repo is the same class of bug as an unpinned base image.
   # It needs Go >= 1.26, which the image above satisfies.
   GOVULNCHECK_VERSION: v1.11.0
+  # Retry the clone, so a self-hosted runner whose connection drops for a
+  # moment doesn't fail the job. Real failures (tests, scans) are not retried.
+  GET_SOURCES_ATTEMPTS: "3"
 
 pp:lint:
   stage: lint
@@ -131,7 +134,14 @@ pp:image:
       - SERVICE: ["gateway", "billing", "worker"]
   before_script:
     # --password-stdin keeps the password out of `ps` output.
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    # Three tries, 15s apart: rides out about a minute without a connection
+    # (GET_SOURCES_ATTEMPTS covers only the clone).
+    - |
+      for try in 1 2 3; do
+        echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY" && break
+        [ "$try" -lt 3 ] || exit 1
+        sleep 15
+      done
   script:
     # Promote, never rebuild: if the SHA image already exists (pushed by a
     # branch pipeline for this commit), use it as-is. Rebuilding the same

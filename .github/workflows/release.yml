@@ -141,7 +141,8 @@ jobs:
       - run: |
           REPO=$(printf '%s' "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           img="$REGISTRY/$REPO/${{ matrix.service }}"
-          docker pull "$img:$GITHUB_SHA"
+          # --platform as in the GitLab template, whose runner may be arm64.
+          docker pull --platform linux/amd64 "$img:$GITHUB_SHA"
           docker tag  "$img:$GITHUB_SHA" "$img:${GITHUB_REF_NAME}"
           docker push "$img:${GITHUB_REF_NAME}"
 
