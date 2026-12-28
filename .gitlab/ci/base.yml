@@ -125,8 +125,8 @@ pp:image:
   # to it would read as a copy-paste error. docker:27-cli has no dockerd, which
   # is exactly what a build job should not carry. (GitLab's docker executor
   # detects the shell and falls back to sh; this image has sh, no bash.)
-  image: docker:27-cli@sha256:851f91d241214e7c6db86513b270d58776379aacc5eb9c4a87e5b47115e3065c
-  services: ["docker:27-dind@sha256:aa3df78ecf320f5fafdce71c659f1629e96e9de0968305fe1de670e0ca9176ce"]
+  image: docker:29-cli@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
+  services: ["docker:29-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c"]
   variables:
     DOCKER_BUILDKIT: "1"
   parallel:
