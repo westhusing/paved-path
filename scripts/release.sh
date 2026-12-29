@@ -22,7 +22,9 @@ release_one() {
 
   if command -v syft >/dev/null; then
     echo "==> [$svc] SBOM"
-    syft image "$img" --output spdx-json="sbom-$svc-$VERSION.spdx.json"
+    # The same call as the GitHub sbom job. --platform matches the build above:
+    # without it, syft on an arm64 machine can look for an arm64 image.
+    syft scan --platform linux/amd64 "$img" --output spdx-json="sbom-$svc-$VERSION.spdx.json"
   else
     echo "==> [$svc] syft not installed; skipping SBOM (brew install syft)"
   fi
